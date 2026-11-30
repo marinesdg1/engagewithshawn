@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LIFE System Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --tint:#f5f7fb;
+  --navy:#0b1f3f; --navy2:#16325f; --gold:#b8893b; --gold-dk:#8a6526; --gold-lt:#e8d3a3;
+  --fg:#0b1f3f; --body:#1f2d45; --muted:#46556e; --dim:#5f6b80; --rule:#d7deea;
+  --cyan:var(--navy); --blue:var(--navy2); --mint:var(--navy); --orange:var(--gold-dk); --amber:var(--gold-dk); --violet:var(--navy2);
+  --trim:linear-gradient(90deg,var(--gold-dk),var(--gold),var(--gold-lt),var(--gold),var(--gold-dk));
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-lux:"Cormorant Garamond",Georgia,serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;font-weight:500;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+
+/* top band: navy hero with gold trim */
+.field{position:relative;isolation:isolate;background:var(--navy);color:#fff;border-bottom:6px solid var(--gold)}
+.field::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background:radial-gradient(800px 420px at 85% 0%,rgba(184,137,59,.25),transparent 60%),
+   linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/48px 48px,
+   linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/48px 48px}
+.scan{display:none}
+
+.panel{position:relative;background:#fff;border:2px solid var(--navy);border-radius:12px;box-shadow:0 6px 0 rgba(11,31,63,.08)}
+.brackets::before,.brackets::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none;border-color:var(--gold)}
+.brackets::before{top:-2px;left:-2px;border-top:4px solid;border-left:4px solid;border-top-left-radius:12px}
+.brackets::after{bottom:-2px;right:-2px;border-bottom:4px solid;border-right:4px solid;border-bottom-right-radius:12px}
+.edge-l{border-left:8px solid var(--navy)}
+
+.hudbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-block:28px 0}
+.label2{display:flex;flex-direction:column;gap:2px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+.label2 b{font-family:var(--f-mono);font-size:12px;letter-spacing:.22em;font-weight:700;color:#fff}
+.label2 span{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--gold-lt)}
+.tag{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--navy);background:var(--gold);border-radius:999px;padding:7px 14px;display:inline-flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--navy);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.hero{padding-block:44px 44px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.eyebrow{color:var(--gold);margin-bottom:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow i{width:32px;height:3px;background:var(--gold);display:inline-block}
+.hero h1{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(46px,7.4vw,96px);line-height:.9;color:#fff}
+.hero h1 em{display:block;margin-top:14px;font-family:var(--f-lux);font-style:italic;font-weight:600;text-transform:none;font-size:.62em;line-height:1.05;color:var(--gold)}
+.lead{margin-top:22px;max-width:60ch;color:#e6ecf6;font-size:18px;font-weight:500}
+.who{margin-top:24px;display:flex;flex-direction:column;gap:3px;padding-left:14px;border-left:4px solid var(--gold)}
+.who strong{font-family:var(--f-display);font-weight:800;font-size:26px;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.who span{color:#cfd8e8;font-size:14.5px}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{padding:18px 18px 18px;overflow:hidden}
+.stat .n{font-family:var(--f-display);font-weight:800;font-size:clamp(44px,5.2vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{margin-top:8px;color:var(--body);font-size:14px;font-weight:600;line-height:1.4}
+.stat .k{color:var(--gold-dk);margin-bottom:10px;display:block}
+.stat .bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--trim)}
+.field .stat{border-color:var(--gold)}
+.c-o,.c-a{color:var(--gold-dk)} .c-m,.c-c,.c-b,.c-v{color:var(--navy)}
+
+.wave{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:34px;opacity:.9}
+.wave i{flex:1;max-width:6px;background:var(--gold);border-radius:2px;height:30%;animation:wv 1.6s ease-in-out infinite}
+@keyframes wv{50%{height:100%}}
+
+section{padding-block:72px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head .k{color:var(--gold-dk);margin-bottom:10px;display:block}
+.sec-head h2{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(38px,4.8vw,58px);line-height:.95;color:var(--navy)}
+.sec-head h2 em{font-family:var(--f-lux);font-style:italic;font-weight:600;text-transform:none;color:var(--gold-dk)}
+.sec-head p{color:var(--muted);max-width:46ch;font-size:16px}
+.thread{height:6px;background:var(--trim)}
+
+.covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cover{padding:22px 20px 24px;border-top:8px solid var(--c);min-width:0}
+.cover .k{color:var(--c)}
+.cover h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:28px;letter-spacing:.02em;margin-top:10px;line-height:1.05;color:var(--navy)}
+.cover p{color:var(--body);font-size:15px;margin-top:10px}
+
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ba .col{padding:24px 24px 26px}
+.ba .col h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:28px;letter-spacing:.04em}
+.ba ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ba li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;color:var(--body);font-size:16px;font-weight:600}
+.ba li::before{content:"";width:12px;height:12px;margin-top:7px;border-radius:2px;background:var(--c)}
+.before{--c:#9aa5b8;background:var(--tint);border-color:#9aa5b8}
+.before li{color:var(--muted)}
+.after{--c:var(--gold);background:var(--navy);border-color:var(--navy)}
+.after li{color:#fff}
+.after h3{color:var(--gold)!important}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.prose p+p{margin-top:16px}
+.prose p{color:var(--body);max-width:62ch}
+
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g{padding:20px 20px 22px;min-width:0;border-left:8px solid var(--c)}
+.g .k{color:var(--c);display:flex;align-items:center;gap:8px}
+.g .k::before{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.g h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:24px;letter-spacing:.02em;margin-top:12px;line-height:1.1;color:var(--navy)}
+.g p{color:var(--body);font-size:15px;margin-top:8px}
+
+.cl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.chg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chg .stat .n{font-size:clamp(40px,4.8vw,56px)}
+.quote{padding:18px 20px}
+.quote q{display:block;font-family:var(--f-lux);font-style:italic;font-weight:600;font-size:26px;line-height:1.2;color:var(--navy);quotes:"C" "D"}
+.quote p{color:var(--body);font-size:15px;margin-top:8px}
+.quote + .quote{margin-top:12px}
+
+.cta{padding:38px 32px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;overflow:hidden;background:var(--navy);border-color:var(--gold);border-width:3px}
+.cta::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--trim)}
+.cta h2{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(38px,4.8vw,60px);line-height:.95;color:#fff}
+.cta p{color:#e6ecf6;margin-top:12px;max-width:52ch}
+.cta .mono{color:var(--gold)!important}
+.contact{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.phone{font-family:var(--f-display);font-weight:800;font-size:48px;line-height:1;letter-spacing:.02em;user-select:all;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--navy);background:var(--gold);border:0;border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}
+.btn.ghost{background:transparent;color:#fff;border:2px solid var(--gold)}
+.btn:hover{filter:brightness(1.08)}
+footer{padding-block:30px 48px;color:var(--muted);font-size:13px;font-weight:600}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:4px solid var(--navy);padding-top:18px}
+footer b{color:var(--navy);font-family:var(--f-display);letter-spacing:.06em;font-size:18px}
+
+@media (max-width:960px){
+  .hero-grid,.two,.cl,.cta,.ba{grid-template-columns:minmax(0,1fr)}
+  .covers,.cards3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .covers,.cards3{grid-template-columns:minmax(0,1fr)}
+  .stat{padding:14px}
+  .stat .l{font-size:13px}
+  section{padding-block:52px}
+  .cta{padding:26px 18px}
+  .phone{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="field">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hudbar">
+      <div class="label2"><b>CASE STUDY</b><span>LIFE AUTOMATION AND TRAINING SYSTEM</span></div>
+      <span class="tag"><i class="dot" aria-hidden="true"></i>SYSTEM ONLINE · CHARLOTTE, NC</span>
+    </div>
+
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow mono"><i aria-hidden="true"></i>Lifestyle International Realty · Carolinas</div>
+          <h1>Two states. One person. Every piece in view.<em>Nothing goes out without my yes.</em></h1>
+          <p class="lead">I run North and South Carolina for Lifestyle International Realty, recruit and train agents, and still work my own buyers. The LIFE Automation and Training System keeps leads, deals, agents and the business moving every day, and brings me only the decisions that need me.</p>
+          <div class="who">
+            <strong>Shawn Gerald</strong>
+            <span>State President and founding partner, Lifestyle International Realty, Carolinas · U.S. Marine Corps veteran · Licensed since 2018</span>
+          </div>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat panel brackets"><span class="k mono">Coverage</span><div class="n c-c">24/7</div><div class="l">work prepared around the clock, approved by me</div><i class="bar"></i></div>
+            <div class="stat panel brackets"><span class="k mono">Mornings</span><div class="n c-m">1</div><div class="l">review a day instead of six separate check-ins</div><i class="bar"></i></div>
+            <div class="stat panel brackets"><span class="k mono">Agents</span><div class="n c-a">~<span data-count="170">170</span></div><div class="l">agents with Lifestyle International Realty in the Carolinas</div><i class="bar"></i></div>
+            <div class="stat panel brackets"><span class="k mono">Track record</span><div class="n c-v"><span data-count="400">400</span>+</div><div class="l">homes sold, more than $140 million, since 2018</div><i class="bar"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="wave" aria-hidden="true"></div>
+    </header>
+  </div>
+</div>
+
+<div class="thread" aria-hidden="true"></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="k mono">What it covers</span><h2>Four parts <em>of the business</em></h2></div>
+      <p>The system handles the daily work in each area so nothing waits on me unless it needs a decision.</p>
+    </div>
+    <div class="covers">
+      <div class="cover panel" style="--c:var(--orange)"><span class="k mono">01 · Pipeline</span><h3>No lead sits</h3><p>New leads are answered, qualified and routed the same day. Each morning starts with a ranked list of who to call.</p></div>
+      <div class="cover panel" style="--c:var(--mint)"><span class="k mono">02 · Deals</span><h3>No deadline missed</h3><p>Buyers and listings are tracked from first contact to closing, with missing documents flagged before they hold up a file.</p></div>
+      <div class="cover panel" style="--c:var(--cyan)"><span class="k mono">03 · Agents</span><h3>No agent left alone</h3><p>Agents get scripts, training and answers on their files when they need them, plus a daily prep each morning.</p></div>
+      <div class="cover panel" style="--c:var(--violet)"><span class="k mono">04 · Business</span><h3>No surprise in the numbers</h3><p>Brokerage numbers, compliance and the weekly review are ready before I ask for them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="k mono">Before and after</span><h2>What a day <em>looks like now</em></h2></div>
+    </div>
+    <div class="ba">
+      <div class="col panel before">
+        <h3 style="color:var(--navy)">Before</h3>
+        <ul>
+          <li>Leads waited until I had time to call them</li>
+          <li>Deal deadlines lived in my head and my inbox</li>
+          <li>Agents waited on me for answers</li>
+          <li>Follow-up depended on what I remembered that day</li>
+        </ul>
+      </div>
+      <div class="col panel brackets after">
+        <h3>After</h3>
+        <ul>
+          <li>One morning review shows every lead, deal and decision</li>
+          <li>Open deadlines and missing documents surface before they are due</li>
+          <li>Agents get answers and training without waiting on me</li>
+          <li>Every business call is summarized and filed the same night</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="thread" aria-hidden="true"></div>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <div class="sec-head"><div><span class="k mono">Before</span><h2>The problem</h2></div></div>
+      <div class="prose">
+        <p>I started in real estate while I still had a full-time job. Early on, the systems felt too complex to set up. By the time I needed a programmed CRM, a buyer agent, an assistant and a transaction coordinator, I had no time left to build any of them.</p>
+        <p>Today I run two states, recruit and train agents, and work my own buyers. Leads, deals, agent files, compliance and follow-up all need attention every day, and one person cannot keep every piece in view alone.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head"><div><span class="k mono">The goal</span><h2>What I wanted</h2></div></div>
+      <div class="prose">
+        <p>I wanted to know my business from top to bottom: every deal, every lead and every agent file, without spending my day chasing them.</p>
+        <p>I also wanted to stay in control. The system prepares the work. I make the calls, and I approve anything that reaches a client, an agent or the public.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="k mono">Controls</span><h2>Guardrails</h2></div>
+      <p>The rules the system follows every time, whoever asks.</p>
+    </div>
+    <div class="cards3">
+      <div class="g panel" style="--c:var(--amber)"><span class="k mono">Human in the loop</span><h3>I approve what goes out</h3><p>Messages, posts and payments wait for my yes. A request from anyone else does not change that.</p></div>
+      <div class="g panel" style="--c:var(--mint)"><span class="k mono">Compliance first</span><h3>Checked before I see it</h3><p>Every draft is reviewed for compliance before it reaches me. A draft that fails comes back with the fix.</p></div>
+      <div class="g panel" style="--c:var(--cyan)"><span class="k mono">Contact hours</span><h3>8 AM to 8 PM</h3><p>Calls and texts to clients and leads stay inside these hours, with later contact only for people who opt in.</p></div>
+      <div class="g panel" style="--c:var(--orange)"><span class="k mono">Disclosure</span><h3>Automated means it says so</h3><p>Automated outreach tells the reader it is automated, and those messages are reviewed every week.</p></div>
+      <div class="g panel" style="--c:var(--blue)"><span class="k mono">Lead routing</span><h3>The right agent, licensed</h3><p>Leads only go to agents licensed in the state where the client is buying or selling.</p></div>
+      <div class="g panel" style="--c:var(--violet)"><span class="k mono">Facts</span><h3>No invented numbers</h3><p>Every figure has a source and a date. When something cannot be verified, the system says so.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="thread" aria-hidden="true"></div>
+
+<section>
+  <div class="wrap cl">
+    <div>
+      <div class="sec-head"><div><span class="k mono">Results</span><h2>What <em>changed</em></h2></div></div>
+      <div class="chg">
+        <div class="stat panel brackets"><span class="k mono">Mornings</span><div class="n c-c">6 → 1</div><div class="l">six separate check-ins became one review</div><i class="bar"></i></div>
+        <div class="stat panel brackets"><span class="k mono">One day</span><div class="n c-o" data-count="1353" data-fmt="comma">1,353</div><div class="l">expired listings sorted and assigned to agents in a single day</div><i class="bar"></i></div>
+        <div class="stat panel brackets"><span class="k mono">Buyers</span><div class="n c-m" data-count="120">120</div><div class="l">down payment and grant programs on file for NC and SC buyers</div><i class="bar"></i></div>
+        <div class="stat panel brackets"><span class="k mono">Records</span><div class="n c-v">Nightly</div><div class="l">every business call filed in one shared knowledge base</div><i class="bar"></i></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head"><div><span class="k mono">Rules I set</span><h2>What I learned</h2></div></div>
+      <div class="quote panel edge-l"><q>Compliance first, then me.</q><p>Review in a fixed order keeps me from approving something that has not been checked.</p></div>
+      <div class="quote panel edge-l" style="border-left-color:var(--amber)"><q>It has to be clear that outreach is automated.</q><p>People trust a message that is honest about who sent it.</p></div>
+      <div class="quote panel edge-l" style="border-left-color:var(--mint)"><q>I want to know my business from top to bottom.</q><p>The system exists so I see every deal, lead and agent file, and decide faster.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta panel brackets">
+      <div>
+        <span class="mono" style="color:var(--cyan)">Work with me</span>
+        <h2 style="margin-top:10px">Run your business like this.</h2>
+        <p>Agents at Lifestyle International Realty in the Carolinas train on the LIFE Automation and Training System. If you want to see what it would do for your business, call or text me.</p>
+      </div>
+      <div class="contact">
+        <span class="mono" style="color:var(--muted)">Call / Text</span>
+        <span class="phone" id="phone">704-340-3822</span>
+        <div class="btns">
+          <button class="btn" id="copy" type="button">Copy number</button>
+          <a class="btn ghost" href="https://shawngerald.com">All my links</a>
+          <a class="btn ghost" href="https://lifestyleir.com" target="_blank" rel="noopener">lifestyleir.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div><b>SHAWN GERALD</b><br>Lifestyle International Realty · Charlotte · Greensboro · Harrisburg</div>
+      <div class="mono" style="align-self:flex-end">Equal Housing Opportunity</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var wave=document.querySelector('.wave');
+  if(wave){for(var i=0;i<64;i++){var b=document.createElement('i');b.style.animationDelay=(-(i*97)%1600)/1000+'s';wave.appendChild(b);}}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end=+el.getAttribute('data-count'),comma=el.getAttribute('data-fmt')==='comma',t0=null,dur=1400;
+      function fmt(v){return comma?v.toLocaleString('en-US'):String(v);}
+      function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(end*e));if(p<1)requestAnimationFrame(step);else el.textContent=fmt(end);}
+      requestAnimationFrame(step);
+    });
+  }
+  var btn=document.getElementById('copy');
+  btn.addEventListener('click',function(){
+    var txt='704-340-3822';
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('phone'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected';}
+    try{navigator.clipboard.writeText(txt).then(function(){btn.textContent='Copied';},sel);}catch(e){sel();}
+  });
+})();
+</script>
+</body>
+</html>
