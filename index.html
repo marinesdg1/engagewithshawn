@@ -47,15 +47,9 @@ button,input,select,textarea{font:inherit}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--gold));transition:width .5s cubic-bezier(.2,.9,.2,1)}
 
 /* ---------- question card ---------- */
-.stage{min-width:0}
-.q{view-transition-name:qcard;background:var(--card);border:3px solid var(--navy);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 44px rgba(11,31,63,.10);display:grid;gap:18px}
-::view-transition-old(qcard){animation:.32s ease both vtOut}
-::view-transition-new(qcard){animation:.42s cubic-bezier(.2,.9,.2,1) both vtIn}
-::view-transition-old(qcard.back){animation-name:vtOutB}::view-transition-new(qcard.back){animation-name:vtInB}
-@keyframes vtOut{to{opacity:0;transform:translateX(-46px) scale(.96);filter:blur(4px)}}
-@keyframes vtIn{from{opacity:0;transform:translateX(56px) scale(.96);filter:blur(6px)}}
-@keyframes vtOutB{to{opacity:0;transform:translateX(46px) scale(.96);filter:blur(4px)}}
-@keyframes vtInB{from{opacity:0;transform:translateX(-56px) scale(.96);filter:blur(6px)}}
+.stage{min-width:0;min-height:560px}
+@media(max-width:560px){.stage{min-height:70vh}}
+.q{will-change:transform,opacity;background:var(--card);border:3px solid var(--navy);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 44px rgba(11,31,63,.10);display:grid;gap:18px}
 .step{font:700 11px var(--mono);letter-spacing:.16em;color:#7a5214}
 .q h2{font-family:var(--display);font-size:clamp(32px,5vw,44px);line-height:1.02;margin:0;text-wrap:balance}
 .q h2 .nm{color:var(--gold)}
@@ -283,12 +277,18 @@ function render(dir){const S=STEPS[i];
  const f=stage.querySelector('input[type=text],input[type=tel],input[type=email]');if(f&&!('ontouchstart' in window))f.focus({preventScroll:true});
  const mc=stage.querySelector('.mobilecard');if(mc&&matchMedia('(min-width:901px)').matches)mc.hidden=true;
 }
+let busy=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function swap(dir,build){if(busy)return;busy=true;const old=stage.firstElementChild;
+ const enter=()=>{window.scrollTo(0,0);build();const nw=stage.firstElementChild;
+  if(reduce||!nw||!nw.animate){busy=false;return}
+  nw.animate([{opacity:0,transform:`translate3d(${34*dir}px,0,0)`},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:320,easing:'cubic-bezier(.2,.9,.2,1)'}).finished.then(()=>busy=false,()=>busy=false)};
+ if(reduce||!old||!old.animate){enter();return}
+ old.animate([{opacity:1,transform:'translate3d(0,0,0)'},{opacity:0,transform:`translate3d(${-26*dir}px,0,0)`}],{duration:170,easing:'ease-in',fill:'forwards'}).finished.then(enter,enter)}
 function go(step){const S=STEPS[i];S.read&&S.read();paintCard();const n=i+step;if(n<0||n>=STEPS.length)return;
- const run=()=>{i=n;render(step)};
  if(step>0)sNext();else sTap();
- if(document.startViewTransition){const vt=document.startViewTransition(run);if(step<0){try{vt.types&&vt.types.add('back')}catch(e){}}}else run();
- window.scrollTo({top:0,behavior:'smooth'})}
-function next(){const S=STEPS[i];S.read&&S.read();const m=S.check?S.check():'';if(m){showErr(m);return}if(S.final){submit();return}go(1)}
+ swap(step>0?1:-1,()=>{i=n;render(step)})}
+function next(){if(busy)return;const S=STEPS[i];S.read&&S.read();const m=S.check?S.check():'';if(m){showErr(m);return}if(S.final){submit();return}go(1)}
 
 /* chip + town clicks (delegated) */
 stage.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
@@ -296,7 +296,7 @@ stage.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)retur
   const pin=document.querySelector(`[data-pin="${t}"] circle`);if(pin)pin.setAttribute('opacity',on?1:.35);if(on)flyTo(t);sTap();paintCard();return}
  const box=c.closest('[data-key]');if(!box)return;const k=box.dataset.key;A[k]=c.dataset.v;box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));sTap();paintCard();showErr('');
  if(k==='beds_min')houseUp();
- if(STEPS[i].auto)setTimeout(next,260)});
+ if(STEPS[i].auto&&!busy)setTimeout(next,240)});
 
 /* ---------- submit ---------- */
 async function submit(){const btn=$('#nextBtn');btn.disabled=true;btn.textContent='Sending…';
@@ -315,7 +315,7 @@ function done(preview){$('#bar').style.width='100%';sDone();const run=()=>{stage
   kinetic($('#qh'));
   $('#copyPlan').addEventListener('click',e=>{const t=`Home plan for ${A.full_name}: ${label('client_type',A.client_type)} · ${areas()} · ${label('budget_range',A.budget_range)} · ${label('timeline',A.timeline)}${A.beds_min?' · '+A.beds_min+'+ beds':''}`;
    navigator.clipboard.writeText(t).then(()=>e.target.textContent='Copied',()=>e.target.textContent='Copy blocked here')})};
- document.startViewTransition?document.startViewTransition(run):run()}
+ busy=false;swap(1,run)}
 
 /* ---------- start ---------- */
 $('#startBtn').addEventListener('click',()=>{sNext();$('#intro').classList.add('gone');setTimeout(()=>{window.__stopSky&&window.__stopSky()},800);const f=$('#full_name');f&&f.focus({preventScroll:true})});
