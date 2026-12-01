@@ -886,7 +886,7 @@ const ck=()=>{const c=document.getElementById('clock');if(c)c.textContent=new Da
   facebook:'<svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1H14C10.4 1 9.6 3.7 9.6 5.4V8H7v4h2.6v11H14V12h3.3l.4-4z"/></svg>',
   tiktok:'<svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.5v13.6a2.9 2.9 0 1 1-2-2.8V9.3a6.4 6.4 0 1 0 5.5 6.3V8.7a8.2 8.2 0 0 0 3.8 1.2z"/></svg>',
   linkedin:'<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>'};
- const SOC={shawn:[['youtube','YouTube','https://youtube.com/@livingincharlotteshawngerald'],['instagram','Instagram','https://www.instagram.com/charlotterealtorshawngerald/'],['facebook','Facebook',''],['tiktok','TikTok',''],['linkedin','LinkedIn','']],
+ const SOC={shawn:[['youtube','YouTube','https://youtube.com/@livingincharlotteshawngerald'],['instagram','Instagram','https://www.instagram.com/charlotterealtorshawngerald/'],['facebook','Facebook','https://www.facebook.com/ShawnGeraldQueencityhousehunter'],['tiktok','TikTok',''],['linkedin','LinkedIn','']],
   sws:[['instagram','Sovereign Work Studio','']]};
  const html=set=>SOC[set].filter(x=>x[2]).map(([k,l,u])=>`<a href="${u}" target="_blank" rel="noopener">${ICON[k]}${l}</a>`).join('');
  document.querySelectorAll('.socials').forEach(el=>{el.innerHTML=html(el.dataset.set||'shawn')});
