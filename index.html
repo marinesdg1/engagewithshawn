@@ -54,7 +54,7 @@ h1 em{font-style:normal;color:var(--gold)}
 /* network */
 .net{position:relative;margin:20px 0 40px}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.node.wide{grid-column:1/-1}.node.wide h3{font-size:1.35em}.board{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,auto);gap:16px}
+.board{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,auto);gap:16px}
 .brain{grid-column:2/5;grid-row:2/5;position:relative;display:grid;place-items:center;min-height:440px}
 .brain svg{width:100%;max-width:460px;overflow:visible}
 .brain .label{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);text-align:center;background:rgba(255,255,255,.92);padding:6px 16px;border-radius:12px;z-index:2}
@@ -228,6 +228,8 @@ footer b{color:var(--navy)}
 .qp b{display:block;font:600 clamp(12px,2.6vw,15px) "JetBrains Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:#d9b36a}
 .qp small{display:block;margin-top:6px;font:500 clamp(10px,2.2vw,12px) "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#c9ced9}
 #dissolve{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.qp.pz{opacity:1;transform:none;filter:none;transition:none}.qp.pz blockquote{opacity:0;transition:opacity .65s ease}.qp.pz.tx blockquote{opacity:1}.qp.pz.fast blockquote,.qp.pz.fast .qmeta{transition-duration:.25s}
+.qp.pz .qmeta{opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1)}.qp.pz.mt .qmeta{opacity:1;transform:none}
 
 .mus{position:fixed;right:16px;bottom:16px;z-index:60;height:44px;padding:0 16px;border-radius:99px;border:2px solid #b8893b;background:#0b1f3f;color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(11,31,63,.3);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.mus b{color:#d9b36a;font-size:16px}
 .muslbl{position:fixed;right:16px;bottom:70px;z-index:60;font:600 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#0b1f3f;background:rgba(255,255,255,.92);border:1px solid #b8893b;border-radius:99px;padding:6px 10px;transition:opacity .4s}
@@ -260,6 +262,13 @@ body.voice-on elevenlabs-convai{opacity:1;pointer-events:auto}
 .demo{border:3px solid var(--navy);border-radius:18px;background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .demo:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,31,63,.18);border-color:#b8893b}
 .demo .scr{position:relative;aspect-ratio:4/3;background:#06132a;overflow:hidden}
+.wgrid{grid-template-columns:repeat(6,1fr)!important}.demo.c3{grid-column:span 2}.demo.c2{grid-column:span 3}
+@media(max-width:1000px){.wgrid{grid-template-columns:repeat(2,1fr)!important}.demo.c3,.demo.c2{grid-column:span 1}.demo.c2[data-demo]{grid-column:span 2}}
+@media(max-width:560px){.wgrid{grid-template-columns:1fr!important}.demo.c3,.demo.c2,.demo.c2[data-demo]{grid-column:span 1}}
+.demo.vid .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.demo.c2 .scr{aspect-ratio:4/3}
+.demo.tall .scr::before{content:"";position:absolute;inset:-30px;background:var(--pbg) center/cover;filter:blur(22px) brightness(.45)}
+.demo.tall .scr video{object-fit:contain;z-index:1}
 .demo .scr svg{position:absolute;inset:0;width:100%;height:100%}
 .demo .cap{padding:14px 16px 16px}
 .demo .cap .mono{font-size:11px;letter-spacing:.14em;color:#7a5214;font-weight:700}
@@ -289,13 +298,74 @@ body.voice-on elevenlabs-convai{opacity:1;pointer-events:auto}
 .run .ph{animation-play-state:running}
 @keyframes ph{from{transform:translateX(0)}to{transform:translateX(300px)}}
 /* Voice demo */
-.vcscene{position:absolute;inset:0;background:linear-gradient(#0b1f3f,#06132a);padding:14px;display:flex;flex-direction:column;gap:7px;font:500 11.5px Inter,sans-serif}
+.vcscene{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#12305e 0%,#071226 62%,#040a16 100%);padding:14px;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 11.5px Inter,sans-serif}
+.vcscene .hdr{align-self:flex-start}
+.orbbtn{flex:1;min-height:0;display:grid;place-items:center;background:none;border:none;padding:0;cursor:pointer;width:100%}
+.orbbtn canvas{height:100%;max-height:210px;aspect-ratio:1;width:auto;display:block}
+.ostate{font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.18em;color:#d9b36a;text-transform:uppercase}
+.ocap{min-height:44px;max-width:92%;text-align:center;font:600 13.5px/1.35 Inter,sans-serif;color:#e8eefc;transition:opacity .3s}
+.ocap.a{color:#f3dfae}
 .vcscene .hdr{display:flex;align-items:center;gap:8px;color:#d9b36a;font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.1em}
 .vcscene .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
 .bub{max-width:86%;padding:6px 9px;font-size:11px;line-height:1.3;border-radius:12px;opacity:0;transform:translateY(8px);transition:.45s}
 .bub.in{opacity:1;transform:none}
 .bub.c{align-self:flex-start;background:#1c3561;color:#e8eefc;border-bottom-left-radius:3px}
 .bub.a{align-self:flex-end;background:#d9b36a;color:#0b1f3f;font-weight:600;border-bottom-right-radius:3px}
+
+/* ===== paths + pages ===== */
+.vh{display:none!important}
+.jnav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.jnav .brand{font:700 22px "Cormorant Garamond",serif;color:var(--navy);white-space:nowrap}
+.jnav .jl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.jnav .jl::-webkit-scrollbar{display:none}
+.jnav .jl a{white-space:nowrap;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);padding:8px 12px;border:1px solid var(--line);border-radius:99px;transition:.25s}
+.jnav .jl a:hover,.jnav .jl a.on{border-color:var(--gold);background:var(--navy);color:#fff}
+@media(max-width:700px){.jnav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 0}.jnav .brand{text-align:center;font-size:20px}.jnav .jl{flex-wrap:wrap;justify-content:center;overflow:visible}.jnav .jl a{padding:7px 9px;font-size:9.5px;letter-spacing:.06em}}
+.node.path{min-height:150px;justify-content:center}
+.node.path h3{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.05}
+.node.path .enter{color:var(--gold);font-weight:700;margin-top:4px}
+.regrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:10px 0 40px}
+@media(max-width:980px){.regrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.regrid{grid-template-columns:1fr}}
+.phead{text-align:center;padding:46px 0 24px;max-width:820px;margin:0 auto}
+.phead .mono{color:#7a5214;font-weight:700;letter-spacing:.18em}
+.phead h2{font:700 clamp(36px,6vw,58px)/1.02 "Cormorant Garamond",serif;color:var(--navy);margin:10px 0 12px}
+.phead p{color:#14284a;font-size:17px;line-height:1.55;margin:0}.phead .cta{justify-content:center}
+.btn.line{border:1px solid var(--line);color:var(--navy)}.btn.line:hover{border-color:var(--gold)}
+.offer{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0 10px}.offer.o3{grid-template-columns:repeat(3,1fr)}.offer.o2{grid-template-columns:repeat(2,1fr);max-width:900px;margin-left:auto;margin-right:auto}.offer>a{display:block;background:#fff;border:3px solid var(--navy);border-radius:14px;padding:22px;transition:.3s}.offer>a:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 40px rgba(11,31,63,.12)}.offer>a .go{display:block;margin-top:12px;color:var(--gold);font-weight:700}
+.offer>div,.lgrid>div{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:18px;transition:.3s}
+.offer>div:hover,.lgrid>div:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 40px rgba(11,31,63,.12)}
+.offer .mono,.lgrid .mono{color:#7a5214;font-weight:700}
+.offer h3,.lgrid h3{font:700 26px/1.08 "Cormorant Garamond",serif;color:var(--navy);margin:6px 0}
+.offer p,.lgrid p{color:#14284a;font-size:14.5px;line-height:1.5;margin:0}
+@media(max-width:980px){.offer,.offer.o3{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.offer,.offer.o3,.offer.o2{grid-template-columns:1fr}}
+.levels,.steps{margin:60px 0 30px}
+.levels .hd,.steps .hd{text-align:center;margin-bottom:22px}.levels .hd .mono,.steps .hd .mono{color:#7a5214;font-weight:700;letter-spacing:.18em;font-size:12px}
+.levels .hd h2,.steps .hd h2{font:700 40px "Cormorant Garamond",serif;color:var(--navy);margin:6px 0}.levels .hd p{color:#14284a;margin:0}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.lgrid{grid-template-columns:1fr}}
+.steps ol{list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:12px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:12px;background:#fff;border:3px solid var(--navy);border-radius:14px;padding:14px 16px}
+.steps li::before{content:counter(st);grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#ffd987;font:700 22px "Cormorant Garamond",serif}
+.steps li b{font:700 22px "Cormorant Garamond",serif;color:var(--navy)}.steps li span{color:#14284a;font-size:14.5px}
+.note{max-width:760px;margin:16px auto 0;padding:12px 16px;border-left:4px solid var(--gold);background:var(--paper);color:#14284a;font-size:14px;border-radius:8px}
+.tour{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin:10px 0 40px;background:#fff;border:3px solid var(--navy);border-radius:16px;overflow:hidden}
+.tour .tvid video{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:#0b1f3f}
+.tour .tcap{padding:20px 22px}.tour .tcap .mono{color:#7a5214;font-weight:700}.tour h3{font:700 30px/1.05 "Cormorant Garamond",serif;color:var(--navy);margin:8px 0}.tour p{color:#14284a;margin:0 0 14px}
+@media(max-width:820px){.tour{grid-template-columns:1fr}}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.socials:empty{display:none}
+.socials a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:99px;color:var(--navy);font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
+.socials a:hover{border-color:var(--gold);background:var(--navy);color:#fff}.socials svg{width:16px;height:16px;fill:currentColor}
+.muslbl{display:none!important}
+.node.path .pico{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(184,137,59,.25)}
+.node.path .pico svg{width:20px;height:20px;fill:none;stroke:#ffd987;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.node.path .kick{color:#7a5214;font-weight:800;padding-right:40px}
+.secart{max-width:900px;margin:6px auto 10px}.secart svg{width:100%;height:auto;display:block}
+.secart .beam{animation:beam 3.6s ease-in-out infinite alternate}
+@keyframes beam{from{transform:translateX(-170px)}to{transform:translateX(170px)}}
+.secart .blink{animation:blink 1.6s steps(2) infinite}@keyframes blink{50%{opacity:.2}}
+.offer.o2.who>div{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:22px}
+.offer.who ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}.offer.who li{color:#14284a;font-size:14.5px;padding-left:22px;position:relative}.offer.who li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+@media(prefers-reduced-motion:reduce){.secart .beam,.secart .blink{animation:none}}
+
 </style>
 </head>
 <body>
@@ -322,13 +392,13 @@ body.voice-on elevenlabs-convai{opacity:1;pointer-events:auto}
 </section>
 
 <div class="wrap">
-  <div class="bar"><span class="mono live"><i></i>System online · Charlotte, NC</span><span class="mono" id="clock"></span></div>
-
+  <nav class="jnav" id="jnav"><a href="#home" class="brand">Shawn Gerald</a><div class="jl"><a href="#real-estate">Real Estate</a><a href="#ai">AI &amp; Automations</a><a href="#security">Home &amp; Business Security</a><a href="#coaching">Coaching &amp; Consulting</a></div></nav>
+  <div class="view" data-view="home">
   <header>
     <div>
       <div class="mono" style="color:var(--gold)">Founder · Broker · Lifestyle International Realty</div>
       <h1>Shawn Gerald</h1>
-      <p class="role">New Construction Across The Charlotte Metro · U.S. Marine Corps Veteran</p>
+      <p class="role">Broker · AI Builder · U.S. Marine Corps Veteran</p>
       <div class="stats">
         <div><b data-n="400" data-s="+">0</b><span class="mono">Homes sold</span></div>
         <div><b data-n="140" data-p="$" data-s="M+">0</b><span class="mono">Sold since 2018</span></div>
@@ -336,10 +406,11 @@ body.voice-on elevenlabs-convai{opacity:1;pointer-events:auto}
       </div>
       <div class="cta">
         <a class="btn navy" href="tel:+17043403822">Call / Text 704-340-3822</a>
-        <a class="btn gold" href="https://pre-buyer-engagement.vercel.app/">Start My Home Search</a>
+        <button class="btn gold" type="button" data-jump="net">Choose Your Path ↓</button>
       </div>
     </div>
   </header>
+
 
   <section class="net" id="net">
     <svg id="wires"></svg>
@@ -351,7 +422,7 @@ body.voice-on elevenlabs-convai{opacity:1;pointer-events:auto}
   <g class="r2"><circle cx="300" cy="300" r="268" fill="none" stroke="#b8893b" stroke-width="3" stroke-dasharray="120 40 20 40 300 120" stroke-linecap="round"/></g>
   <g class="r3"><circle cx="300" cy="300" r="250" fill="none" stroke="#0b1f3f" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="40 14"/><circle cx="300" cy="50" r="6" fill="#b8893b"/><circle cx="550" cy="300" r="4" fill="#0b1f3f"/></g>
 </svg>
-<div class="tele t1">Nodes Online<b id="tNodes">0 / 16</b></div>
+<div class="tele t1">Paths Online<b id="tNodes">0 / 4</b></div>
 <div class="tele t2">Homes Sold<b>400+</b></div>
 <div class="tele t3">Signal<b id="tSig">—</b></div>
 <div class="tele t4">Charlotte · ET<b id="tClock">--:--</b></div></div>
@@ -371,41 +442,104 @@ body.voice-on elevenlabs-convai{opacity:1;pointer-events:auto}
           <g id="synapses" style="display:none"></g>
         </svg>
         <button class="talk" id="talkBtn" type="button" aria-label="Talk to the Brain"><span class="wv"><i></i><i></i><i></i><i></i></span><span id="talkTxt">Tap The Brain To Talk</span></button>
-        <div class="label"><b>The Brain</b><span class="mono">Tap Any Thought To Open It</span></div>
+        <div class="label"><b>The Brain</b><span class="mono">Pick Your Path</span></div>
       </div>
     </div>
   </section>
 
-
+  </div>
+  <div class="view" data-view="real-estate">
+  <section class="phead"><div class="mono">01 · Real Estate · Charlotte Metro</div><h2>Find The Right Home, Or Build It New</h2><p>Buying, selling or building new across the Charlotte metro, with a broker who knows the builders in 100+ new home communities.</p>
+    <div class="cta"><a class="btn gold" href="https://pre-buyer-engagement.vercel.app/">Start My Home Search</a><a class="btn navy" href="https://calendly.com/lifestylecarolinas/zoom-consultation">Book A Consultation</a><a class="btn line" href="tel:+17043403822">Call / Text 704-340-3822</a></div></section>
+  <section class="regrid" id="reGrid"></section>
+  <section class="tour"><div class="tvid"><video src="w-hud.mp4" poster="w-hud.jpg" muted loop playsinline preload="none" aria-label="Home tour video"></video></div>
+    <div class="tcap"><div class="mono">Home Tours On Video</div><h3>Walk The Home Before You Drive Out</h3><p>Tours, town guides, prices and builder breakdowns on my YouTube channel, Living In Charlotte.</p><a class="btn navy" href="https://youtube.com/@livingincharlotteshawngerald">Watch On YouTube</a></div></section>
+  </div>
+  <div class="view" data-view="ai">
+  <section class="phead"><div class="mono">02 · AI &amp; Automations · Sovereign Work Studio</div><h2>Your Business, Running On Autopilot</h2><p>Any business. Any size. If it repeats, we automate it.</p>
+    <div class="cta"><a class="btn gold" href="https://calendly.com/lifestylecarolinas/zoom-consultation">Book A Strategy Call</a><button class="btn navy" type="button" data-talk>Try The Voice Demo</button></div></section>
+  <section class="offer">
+    <div><span class="mono">01</span><h3>Voice Agents</h3><p>Phone and website receptionists that answer 24/7, book appointments and follow up.</p></div>
+    <div><span class="mono">02</span><h3>Websites With AI</h3><p>Sites with voice and chat built in. This page is one of them.</p></div>
+    <div><span class="mono">03</span><h3>Videos &amp; Content</h3><p>Story videos, HUD overlays and edits. Videos starting at $250.</p></div>
+    <div><span class="mono">04</span><h3>Dashboards &amp; Workflows</h3><p>Content calendars, lead follow-up and live dashboards.</p></div>
+  </section>
+  <section class="phead"><div class="mono">Case Study · The LIFE System</div><h2>Two States. One Person. Every Piece In View.</h2><p>How I run North and South Carolina, recruit and train agents and still work my own buyers, with an AI system that brings me only the decisions that need me.</p>
+    <div class="cta"><a class="btn gold" href="/case-study/">Read The Case Study</a></div></section>
   <section class="work" id="work">
-    <div class="hd"><div class="mono">SOVEREIGN WORK STUDIO · LIVE DEMOS</div><h2>See The Work</h2><p>Everything Below Is Running Right Here On The Page. We Build This For Any Business.</p></div>
+    <div class="hd"><div class="mono">Real Work</div><h2>See The Work</h2><p>Every Clip Below Is From A Project We Actually Made. We Build This For Any Business.</p></div>
     <div class="wgrid">
-      <div class="demo" data-demo="hud">
-        <div class="scr"><div class="hudscene"><div class="house"><div class="win" style="left:18%"></div><div class="win" style="right:18%"></div><div class="win" style="left:44%;height:26%;width:12%"></div></div></div>
-          <svg viewBox="0 0 400 300"><g fill="none" stroke="#7fd0ff" stroke-width="1.4"><circle class="ring" cx="200" cy="96" r="58" stroke-dasharray="4 9"/><circle class="ringr" cx="200" cy="96" r="46" stroke-dasharray="60 18 4 18" stroke="#d9b36a"/><path d="M40 40h36M40 40v26M360 40h-36M360 40v26M40 260h36M40 260v-26M360 260h-36M360 260v-26"/></g><text x="200" y="101" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#fff">$489,900</text></svg>
-          <span class="tag" style="left:8%;top:12%">4 BD · 3 BA</span><span class="tag" style="right:8%;top:22%">2,814 SQFT</span><span class="tag" style="left:10%;bottom:12%">CONCORD · NEW BUILD</span></div>
-        <div class="cap"><div class="mono">HUD OVERLAYS</div><h3>Holographic Video Graphics</h3><p>Price, Facts And Rings Laid Right Onto Real Footage.</p><button type="button" data-replay>Replay</button></div>
+      <div class="demo vid c2">
+        <div class="scr"><video src="w-hud.mp4" poster="w-hud.jpg" muted loop playsinline preload="none" aria-label="Holographic HUD overlays on a home tour"></video></div>
+        <div class="cap"><div class="mono">HUD OVERLAYS</div><h3>Holographic Graphics On Real Video</h3><p>Room Cards, Scan Lines And Brackets That Move With The Footage. Cut For Tours, Reels And YouTube.</p></div>
       </div>
-      <div class="demo" data-demo="map">
-        <div class="scr"><div class="mapscene"></div>
-          <svg viewBox="0 0 400 300" id="mapsvg"><g stroke="#24497f" stroke-width="1" fill="none" opacity=".8"><path d="M30 210 L120 150 L210 175 L300 120 L380 150"/><path d="M60 250 L160 205 L250 230 L350 190"/><path d="M90 90 L180 120 L270 80 L360 100"/></g></svg></div>
-        <div class="cap"><div class="mono">INTERACTIVE MAPS</div><h3>Tower Maps &amp; Tours</h3><p>Towns Rise Off The Map With Real Numbers. Tap To Shuffle.</p><button type="button" data-replay>Shuffle</button></div>
+      <div class="demo vid c2 tall">
+        <div class="scr" style="--pbg:url(w-story.jpg)"><video src="w-story.mp4" poster="w-story.jpg" muted loop playsinline preload="none" aria-label="Animated Story Episodes"></video></div>
+        <div class="cap"><div class="mono">STORY VIDEOS</div><h3>Animated Story Episodes</h3><p>Real Client Moments Turned Into Pixar-Style Stories For Social Media.</p></div>
       </div>
-      <div class="demo" data-demo="edit">
-        <div class="scr"><div class="edscene"></div>
-          <svg viewBox="0 0 400 300"><rect x="50" y="22" width="300" height="150" rx="8" fill="#13284d" stroke="#2b4f88"/><text x="200" y="92" text-anchor="middle" font-family="Cormorant Garamond" font-size="30" font-weight="700" fill="#fff">Welcome Home</text><text x="200" y="118" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#d9b36a" letter-spacing="2">SPEED RAMP · CAPTIONS · MUSIC</text>
-          <g transform="translate(50 196)"><rect width="300" height="18" fill="#0f2142"/><rect class="clip" x="2" y="2" width="70" height="14" fill="#5aa8ff"/><rect class="clip" x="76" y="2" width="96" height="14" fill="#d9b36a"/><rect class="clip" x="176" y="2" width="56" height="14" fill="#5aa8ff"/><rect class="clip" x="236" y="2" width="62" height="14" fill="#9b7bff"/>
-          <rect y="26" width="300" height="12" fill="#0f2142"/><rect x="20" y="28" width="120" height="8" rx="2" fill="#e8eefc" opacity=".7"/><rect x="160" y="28" width="110" height="8" rx="2" fill="#e8eefc" opacity=".7"/>
-          <rect y="46" width="300" height="16" fill="#0f2142"/><path d="M0 54 q6 -7 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#3ddc84" fill="none"/>
-          <g class="ph"><line x1="0" y1="-6" x2="0" y2="68" stroke="#ff5a5a" stroke-width="2"/><circle r="4" cy="-6" fill="#ff5a5a"/></g></g></svg></div>
-        <div class="cap"><div class="mono">VIDEO EDITS</div><h3>Cinematic Cuts</h3><p>Real Footage Cut Fast With Captions, Ramps And A Beat.</p><button type="button" data-replay>Replay</button></div>
+      <div class="demo vid c2 tall">
+        <div class="scr" style="--pbg:url(w-edit.jpg)"><video src="w-edit.mp4" poster="w-edit.jpg" muted loop playsinline preload="none" aria-label="Luxury Captioned Edits"></video></div>
+        <div class="cap"><div class="mono">VIDEO EDITS</div><h3>Luxury Captioned Edits</h3><p>AI Avatar Testimonial With Custom Captions, Cut For Instagram And YouTube.</p></div>
       </div>
-      <div class="demo" data-demo="voice">
-        <div class="scr"><div class="vcscene" id="vcscene"><div class="hdr"><span class="dot"></span>AI RECEPTIONIST · LIVE CALL</div></div></div>
+      <div class="demo c2" data-demo="voice">
+        <div class="scr"><div class="vcscene" id="vcscene"><div class="hdr"><span class="dot"></span>AI RECEPTIONIST · LIVE CALL</div><button type="button" class="orbbtn" id="orbBtn" aria-label="Talk to the AI receptionist"><canvas id="orb" width="400" height="400"></canvas></button><div class="ostate" id="ostate">Listening…</div><div class="ocap" id="ocap" aria-live="polite"></div></div></div>
         <div class="cap"><div class="mono">VOICE AGENTS</div><h3>Phone &amp; Web Receptionists</h3><p>Answers 24/7, Books Showings, Follows Up. Try The 3-Question Demo.</p><button type="button" data-talk>Try The Voice Demo</button></div>
       </div>
     </div>
   </section>
+  <section class="levels"><div class="hd"><div class="mono">How We Work Together</div><h2>Built To Fit The Job</h2><p>Every job is priced by the work. It starts with a consultation.</p></div>
+    <div class="lgrid">
+      <div><span class="mono">Starter</span><h3>One Thing Built</h3><p>One system or one video set. About 5 to 10 hours.</p></div>
+      <div><span class="mono">Growth</span><h3>Content + Follow-Up</h3><p>Content plus lead follow-up. About 20 to 40 hours.</p></div>
+      <div><span class="mono">Full System</span><h3>Your Business On Autopilot</h3><p>Dashboards, follow-up, videos and monthly upkeep. 60+ hours.</p></div>
+    </div>
+    <div class="cta" style="justify-content:center"><a class="btn gold" href="https://calendly.com/lifestylecarolinas/zoom-consultation">Book A Strategy Call</a></div>
+    <div class="socials" data-set="sws"></div></section>
+  </div>
+  <div class="view" data-view="security">
+  <section class="phead"><div class="mono">03 · Sovereign Protect 360 · A Security Company</div><h2>Home &amp; Business Security</h2><p>Sovereign Protect 360 is a security company for homes and businesses: cameras, smart locks and app control, from Shawn Gerald and Selwyn Davis. A SilverShield authorized partner.</p>
+    <div class="cta"><a class="btn gold" href="tel:+17046449547">Request A Quote · 704-644-9547</a><a class="btn line" href="sms:+17046449547">Text Us</a></div></section>
+  <div class="secart" aria-hidden="true"><svg viewBox="0 0 800 300">
+   <defs><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#d9b36a" stop-opacity="0"/><stop offset=".5" stop-color="#d9b36a" stop-opacity=".45"/><stop offset="1" stop-color="#d9b36a" stop-opacity="0"/></linearGradient>
+   <clipPath id="shc"><path d="M400 18l200 62v74c0 70-86 124-200 140-114-16-200-70-200-140V80z"/></clipPath></defs>
+   <g fill="none" stroke="#0b1f3f" stroke-opacity=".12" stroke-width="1.5"><circle cx="400" cy="160" r="200"/><circle cx="400" cy="160" r="250" stroke-dasharray="4 10"/></g>
+   <path d="M400 18l200 62v74c0 70-86 124-200 140-114-16-200-70-200-140V80z" fill="#0b1f3f"/>
+   <path d="M400 34l184 57v63c0 62-78 112-184 127-106-15-184-65-184-127V91z" fill="none" stroke="#d9b36a" stroke-width="2"/>
+   <g clip-path="url(#shc)"><rect class="beam" x="330" y="0" width="140" height="300" fill="url(#bm)"/></g>
+   <g fill="none" stroke="#ffd987" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M268 178l52-42 52 42v56h-104z"/><path d="M306 234v-30h28v30"/><rect x="282" y="186" width="18" height="16"/>
+    <path d="M430 234v-92h108v92z"/><path d="M430 166h108"/><path d="M448 184h14M476 184h14M504 184h14M448 204h14M476 204h14M504 204h14"/><path d="M474 234v-18h20v18"/>
+    <path d="M384 116h32v-8a16 16 0 0 0-32 0z" stroke-width="2.6"/><rect x="380" y="116" width="40" height="30" rx="5"/><path d="M400 127v8"/>
+   </g>
+   <g fill="#ffd987"><circle class="blink" cx="320" cy="128" r="4"/><circle class="blink" cx="484" cy="134" r="4" style="animation-delay:.8s"/></g>
+   <g fill="none" stroke="#0b1f3f" stroke-width="2.4" stroke-linecap="round"><path d="M150 100h44l10 10h-54z"/><path d="M172 110v14"/><path d="M650 100h-44l-10 10h54z"/><path d="M628 110v14"/></g>
+   <g fill="none" stroke="#b8893b" stroke-width="2" stroke-dasharray="3 6"><path d="M204 112C260 130 280 150 300 170"/><path d="M596 112C540 130 520 150 500 170"/></g>
+   <g font-family="JetBrains Mono,monospace" font-size="15" font-weight="800" letter-spacing="3" fill="#0b1f3f" text-anchor="middle"><text x="140" y="226">HOME</text><text x="668" y="226">BUSINESS</text></g><g fill="none" stroke="#b8893b" stroke-width="1.5" stroke-dasharray="3 4"><path d="M176 220H262"/><path d="M618 220H545"/></g>
+   <g font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" letter-spacing="2" fill="#7a5214" text-anchor="middle"><text x="172" y="146">CAMERA</text><text x="628" y="146">CAMERA</text></g>
+  </svg></div>
+  <section class="offer o2 who">
+    <div><span class="mono">For Your Home</span><h3>Protect Your Family And Your Home</h3><ul><li>Cameras you check from your phone</li><li>Smart locks for doors and garages</li><li>One app for your security and smart home</li></ul></div>
+    <div><span class="mono">For Your Business</span><h3>Protect Your Building And Your Team</h3><ul><li>Cameras for entrances, lots and work areas</li><li>Smart locks and access for staff</li><li>See every location from one app</li></ul></div>
+  </section>
+  <section class="offer o3">
+    <div><span class="mono">Video</span><h3>See Every Camera From Anywhere</h3><p>Check your home or business from your phone.</p></div>
+    <div><span class="mono">Smart Locks</span><h3>Lock And Unlock Remotely</h3><p>Let people in, or lock up, from the app.</p></div>
+    <div><span class="mono">App Control</span><h3>One App For Everything</h3><p>Your security and smart devices in one place.</p></div>
+  </section>
+  <section class="steps"><div class="hd"><div class="mono">What To Expect</div><h2>Three Steps</h2></div>
+    <ol><li><b>Request A Quote</b><span>Call or text 704-644-9547.</span></li><li><b>Walk Through Your Home Or Business</b><span>We go over the property and what you want covered.</span></li><li><b>Set Up Through SilverShield</b><span>Your system is set up and serviced through SilverShield Security, our authorized partner.</span></li></ol>
+    <p class="note"><b>Emergencies or service on an existing system:</b> call SilverShield Security directly. The Sovereign Protect 360 line does not take emergencies.</p>
+    <div class="cta" style="justify-content:center"><a class="btn gold" href="tel:+17046449547">Request A Quote · 704-644-9547</a></div></section>
+  </div>
+  <div class="view" data-view="coaching">
+  <section class="phead"><div class="mono">04 · Coaching &amp; Consulting · Any Industry</div><h2>Grow The Person, Then The Business</h2><p>Coaching for salespeople and business owners in any industry, and a guided path to find your purpose.</p></section>
+  <section class="offer o2">
+    <a href="https://lir1on1.coach/" target="_blank" rel="noopener"><span class="mono">Coaching One-on-One</span><h3>Start With The Lead Gen DNA Assessment</h3><p>For salespeople and business owners in any industry. Take the assessment, get a plan, then coach with me one-on-one.</p><span class="go mono">Start The Assessment →</span></a>
+    <a href="https://purposedisc.com" target="_blank" rel="noopener"><span class="mono">The Gentle Discovery</span><h3>Find Your Purpose</h3><p>A journey through 13 phases of gentle self-discovery.</p><span class="go mono">Begin The Discovery →</span></a>
+  </section>
+  <section class="steps"><div class="cta" style="justify-content:center"><a class="btn gold" href="https://lir1on1.coach/">Start With The Assessment</a><a class="btn line" href="tel:+17043403822">Call / Text 704-340-3822</a></div></section>
+  </div>
+  <div class="socials fsoc"></div>
   <footer>
     <div><b>Shawn Gerald</b>, Broker · NC License 299619<br>Lifestyle International Realty · Firm C37867 · 6230 Fairview Rd, Suite 105, Charlotte, NC 28210<br>Equal Housing Opportunity</div>
     <div style="text-align:right"><span class="mono">Call / Text</span><br><a href="tel:+17043403822" class="serif" style="font-size:30px;font-weight:700;color:var(--navy)">704-340-3822</a></div>
@@ -443,16 +577,25 @@ const N=[
  {id:'1ON1-13',t:'Coaching One-on-One',s:'Any industry. Start with the Lead Gen DNA assessment.',u:'https://lir1on1.coach/',d:'For salespeople and business owners in any industry. Start with the Lead Gen DNA assessment.',b:['Assessment','Plan','Coaching']},
  {id:'JOIN-14',t:'Join My Team',s:'Training, AI systems and mentorship',u:'https://lir-charlotte-join-preview.vercel.app',d:'Real estate agents: training, AI systems and mentorship at Lifestyle International Realty.',b:['Training','AI systems','Mentorship']},
  {id:'ONB-15',t:'New Agent Onboarding',s:'Accounts, marketing, first 30 days',u:'https://project-by5bl.vercel.app',d:'Already joined? Set up your accounts, your marketing and your first 30 days.',b:['Accounts','Marketing','First 30 days']},
- {id:'CALL-16',t:'Call or Text Me',s:'704-340-3822',u:'tel:+17043403822',d:'Call or text me directly. 6230 Fairview Rd, Suite 105, Charlotte, NC 28210.',b:['Call','Text','Visit']},
- {id:'CASE-17',wide:1,t:'Case Study: The LIFE System',s:'Two states. One person. Every piece in view.',u:'/case-study/',d:'How I run North and South Carolina, recruit and train agents and still work my own buyers, with an AI system that brings me only the decisions that need me.',b:['Results','Guardrails','Before and after']}
+ {id:'CALL-16',t:'Call or Text Me',s:'704-340-3822',u:'tel:+17043403822',d:'Call or text me directly. 6230 Fairview Rd, Suite 105, Charlotte, NC 28210.',b:['Call','Text','Visit']}
 ];
 // place nodes around the brain on a 5x5 perimeter
 const board=document.getElementById('board'),brain=document.getElementById('brain');
-const cells=[[1,1],[1,2],[1,3],[1,4],[1,5],[2,5],[3,5],[4,5],[5,5],[5,4],[5,3],[5,2],[5,1],[4,1],[3,1],[2,1],[6,'1 / 6']];
+for(let k=N.length-1;k>=0;k--)if(/^(SWS|SP3|1ON1)/.test(N[k].id))N.splice(k,1);
+const BN=[{id:'PATH-01',k:'Homes · Charlotte Metro',ic:'home',t:'Real Estate',s:'Buy, sell or build new across the Charlotte metro.',go:'#real-estate'},{id:'PATH-02',k:'Sovereign Work Studio',ic:'ai',t:'AI & Automations',s:'Your business, running on autopilot.',go:'#ai'},{id:'PATH-03',k:'Home & Business Security',ic:'shield',t:'Sovereign Protect 360',s:'Security for homes and businesses: cameras, smart locks and app control.',go:'#security'},{id:'PATH-04',k:'Any Industry',ic:'coach',t:'Coaching & Consulting',s:'One-on-one coaching and The Gentle Discovery, for any industry.',go:'#coaching'}];
+const PIC={home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ ai:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
+ coach:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'};
+const cells=[[1,3],[3,5],[5,3],[3,1]];
+BN.forEach((n,i)=>{const el=document.createElement('a');el.className='node path';el.href=n.go;
+ el.innerHTML=`<span class="scanl"></span><span class="pico">${PIC[n.ic]}</span><span class="mono id kick">${n.k}</span><h3>${n.t}</h3><p>${n.s}</p><span class="enter mono">Enter →</span><span class="pulse"></span><span class="sig"><i></i><i></i><i></i><i></i><i></i></span>`;
+ el.dataset.r=cells[i][0];el.dataset.c=cells[i][1];board.appendChild(el);n.el=el});
+const reGrid=document.getElementById('reGrid');
 N.forEach((n,i)=>{const el=document.createElement('div');el.className='node';el.tabIndex=0;
  el.innerHTML=`<span class="scanl"></span><span class="mono id">${n.id}</span><h3>${n.t}</h3><p>${n.s}</p>${n.soon?'<span class="soon mono">Opening Soon</span>':'<span class="pulse"></span>'}<span class="sig"><i></i><i></i><i></i><i></i><i></i></span>`;
- if(n.wide)el.classList.add('wide');el.dataset.r=cells[i][0];el.dataset.c=cells[i][1];el.onclick=()=>open(i);el.onkeydown=e=>{if(e.key==='Enter')open(i)};board.appendChild(el);n.el=el});
-function layout(){const wide=innerWidth>980;N.forEach(n=>{n.el.style.gridRow=wide?n.el.dataset.r:'';n.el.style.gridColumn=wide?n.el.dataset.c:''});requestAnimationFrame(wires)}
+ el.onclick=()=>open(i);el.onkeydown=e=>{if(e.key==='Enter')open(i)};reGrid.appendChild(el);n.el=el});
+function layout(){const wide=innerWidth>980;BN.forEach(n=>{n.el.style.gridRow=wide?n.el.dataset.r:'';n.el.style.gridColumn=wide?n.el.dataset.c:''});requestAnimationFrame(wires)}
 // synapses inside the brain
 const syn=document.getElementById('synapses');const pts=[[120,90],[150,120],[100,150],[130,190],[165,220],[175,160],[160,80],[280,90],[250,120],[300,150],[270,190],[235,220],[225,160],[240,80],[200,110],[200,200]];
 pts.forEach((p,i)=>{pts.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1])<62){const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',p[0]);l.setAttribute('y1',p[1]);l.setAttribute('x2',q[0]);l.setAttribute('y2',q[1]);l.setAttribute('stroke','#b8893b');l.setAttribute('stroke-opacity','.55');l.setAttribute('stroke-width','1');syn.appendChild(l)}})});
@@ -463,7 +606,7 @@ const W=document.getElementById('wires'),net=document.getElementById('net');
 let T=[],geo=null;
 function wires(){W.innerHTML='';T=[];const NS='http://www.w3.org/2000/svg';const nb=net.getBoundingClientRect(),bs=document.getElementById('brainsvg').getBoundingClientRect();
  const k=bs.width/400;const cx=bs.left-nb.left+200*k,cy=bs.top-nb.top+165*k,rx=118*k,ry=104*k;geo={cx,cy};
- const narrow=innerWidth<=980;N.forEach((n,i)=>{const r=n.el.getBoundingClientRect();if(narrow&&r.top-nb.top>bs.bottom-nb.top+r.height*0.9)return;const x=r.left+r.width/2-nb.left,y=r.top+r.height/2-nb.top;const a=Math.atan2(y-cy,x-cx);
+ const narrow=innerWidth<=980;BN.forEach((n,i)=>{const r=n.el.getBoundingClientRect();if(narrow&&r.top-nb.top>bs.bottom-nb.top+r.height*0.9)return;const x=r.left+r.width/2-nb.left,y=r.top+r.height/2-nb.top;const a=Math.atan2(y-cy,x-cx);
   const sx=cx+Math.cos(a)*rx*.92,sy=cy+Math.sin(a)*ry*.92;
   // end at the card edge nearest the brain
   let ex=Math.max(r.left-nb.left,Math.min(r.right-nb.left,cx)),ey=Math.max(r.top-nb.top,Math.min(r.bottom-nb.top,cy));if(narrow){ex=x;ey=r.top-nb.top}
@@ -507,7 +650,7 @@ function shut(){dr.classList.remove('on');sc.classList.remove('on');dr.setAttrib
 dr.addEventListener("click",e=>{if(e.target.closest("[data-close]")){e.preventDefault();shut()}});sc.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 // counters + clock
 document.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n;let v=0;const iv=setInterval(()=>{v=Math.min(t,v+Math.ceil(t/40));el.textContent=(el.dataset.p||'')+v+(el.dataset.s||'');if(v>=t)clearInterval(iv)},30)});
-const ck=()=>clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',timeZone:'America/New_York'})+' ET';ck();setInterval(ck,30000);
+const ck=()=>{const c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',timeZone:'America/New_York'})+' ET'};ck();setInterval(ck,30000);
 
 
 // boot
@@ -517,7 +660,7 @@ const ck=()=>clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-di
  const iv=setInterval(()=>{t.innerHTML+=(i?'\n':'')+L[i];i++;if(i>=L.length){clearInterval(iv);setTimeout(()=>{b.classList.add('done');document.dispatchEvent(new Event('booted'))},450)}},300);
 })();
 // telemetry
-(()=>{let n=0;const live=N.filter(x=>!x.soon).length;const iv=setInterval(()=>{n++;tNodes.textContent=Math.min(n,live)+' Live / 16';if(n>=live)clearInterval(iv)},120);
+(()=>{let n=0;const live=BN.length;const iv=setInterval(()=>{n++;tNodes.textContent=Math.min(n,live)+' / '+live;if(n>=live)clearInterval(iv)},120);
  setInterval(()=>{tSig.textContent=(97+Math.random()*2.9).toFixed(1)+'%'},900);
  const c=()=>tClock.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'America/New_York'});c();setInterval(c,1000)})();
 
@@ -536,34 +679,108 @@ const ck=()=>clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-di
  addEventListener('resize',rs);rs();f();
  // ---- transmission card ----
  const st=document.getElementById('stageQ');
- st.innerHTML=`<div class="qp" id="qp"><blockquote id="txQ"></blockquote><div class="qrule"></div><b id="txName"></b><small id="txOrg"></small></div>`;
+ st.innerHTML=`<div class="qp" id="qp"><blockquote id="txQ"></blockquote><div class="qmeta"><div class="qrule"></div><b id="txName"></b><small id="txOrg"></small></div></div>`;
  const tx=document.getElementById('qp'),tq=document.getElementById('txQ'),tn=document.getElementById('txName'),to=document.getElementById('txOrg');
  const G='▓▒░█<>/\\|#%&$@*+=:01ABCDEFGHJKLMNPQRSTUVWXYZ';
  function decrypt(el,text,dur){return new Promise(res=>{const t0=performance.now();(function tick(now){const p=Math.min(1,(now-t0)/dur);const n=Math.floor(p*text.length);let out=text.slice(0,n);
    for(let k=n;k<Math.min(text.length,n+14);k++)out+=text[k]===' '?' ':`<span class="g">${G[Math.random()*G.length|0]}</span>`;el.innerHTML=out;if(p<1)requestAnimationFrame(tick);else{el.textContent=text;res()}})(t0)})}
- const end=document.getElementById('endcard'),fl=document.getElementById('tflash');let i=0;
+ // ===== Reviews formed from particles =====
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const trEl=document.getElementById('trailer'),cv=document.getElementById('dissolve'),cx=cv.getContext('2d');
+ const mob=innerWidth<700,NP=mob?3200:6000;
+ let W=0,H=0,DPR=1,Cx=0,Cy=0,vis=true;
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:0}).observe(trEl);
+ function fit(){const r=trEl.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0)}
+ const F=()=>new Float32Array(NP),X=F(),Y=F(),SX=F(),SY=F(),TX=F(),TY=F(),R1=F(),R2=F(),R3=F(),BS=F(),CS=F();
+ for(let i=0;i<NP;i++){R1[i]=Math.random();R2[i]=Math.random();R3[i]=Math.random();BS[i]=.75+Math.random()*.5;CS[i]=1}
+ const PAL=['#ffffff','#f7e6b8','#d9b36a','#ffd27a'];
+ const cl=t=>t<0?0:t>1?1:t,ss=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)},eo3=t=>1-(1-t)**3,
+  eio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,back=t=>{const c=1.7;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
+ function draw(a,trail){if(!vis)return;
+  if(trail>=1)cx.clearRect(0,0,W,H);else{cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,'+trail+')';cx.fillRect(0,0,W,H)}
+  if(a>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a;
+   for(let b=0;b<4;b++){cx.fillStyle=PAL[b];for(let i=b;i<NP;i+=4){const s=CS[i]*BS[i];cx.fillRect(X[i]-s/2,Y[i]-s/2,s,s)}}}
+  cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
+ function tween(ms,fn){return new Promise(res=>{const t0=performance.now();(function f(now){const u=Math.min(1,(now-t0)/ms);fn(u);if(u<1)requestAnimationFrame(f);else res()})(t0)})}
+ const snap=()=>{SX.set(X);SY.set(Y)};
+ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const off=document.createElement('canvas'),oc=off.getContext('2d',{willReadFrequently:true});
+ // lay the review out in the real page font, then turn its letters into particle targets
+ function setQuote(q,n,o){tq.innerHTML=('“'+q+'”').split(' ').map(w=>'<span>'+esc(w)+'</span>').join(' ');tn.textContent=n;to.textContent=o}
+ function targets(){fit();const tr=trEl.getBoundingClientRect(),cs=getComputedStyle(tq),fs=parseFloat(cs.fontSize);
+  off.width=Math.ceil(W);off.height=Math.ceil(H);oc.clearRect(0,0,off.width,off.height);
+  oc.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;oc.fillStyle='#fff';oc.textBaseline='alphabetic';
+  const m=oc.measureText('Hg'),fa=m.fontBoundingBoxAscent||fs*.78,fd=m.fontBoundingBoxDescent||fs*.24;
+  for(const s of tq.querySelectorAll('span')){const r=s.getBoundingClientRect();oc.fillText(s.textContent,r.left-tr.left,r.top-tr.top+(r.height-(fa+fd))/2+fa)}
+  const qr=tq.getBoundingClientRect();Cx=qr.left-tr.left+qr.width/2;Cy=qr.top-tr.top+qr.height/2;
+  const d=oc.getImageData(0,0,off.width,off.height).data,g=mob?1.7:2.2,pts=[];
+  for(let y=0;y<off.height;y+=g)for(let x=0;x<off.width;x+=g){if(d[((y|0)*off.width+(x|0))*4+3]>120)pts.push(x,y)}
+  const n=pts.length/2;if(!n){for(let i=0;i<NP;i++){TX[i]=Cx;TY[i]=Cy}return}
+  const idx=new Uint32Array(n);for(let k=0;k<n;k++)idx[k]=k;for(let k=n-1;k>0;k--){const j=Math.random()*(k+1)|0,t=idx[k];idx[k]=idx[j];idx[j]=t}
+  for(let i=0;i<NP;i++){const j=idx[i%n];TX[i]=pts[j*2]+.5;TY[i]=pts[j*2+1]+.5}}
+ // the motions: granules -> something captivating -> the review
+ const mix=(i,fx,fy,a,b)=>{const mx=SX[i]+(fx-SX[i])*a,my=SY[i]+(fy-SY[i])*a;X[i]=mx+(TX[i]-mx)*b;Y[i]=my+(TY[i]-my)*b};
+ const MODES=[
+  function storm(i,u){const sx=SX[i]-Cx,sy=SY[i]-Cy,a0=Math.atan2(sy,sx),r0=Math.hypot(sx,sy),k=ss(0,.6,u);
+   const ang=a0+k*k*(6+R2[i]*4)+Math.max(0,u-.6)*5,rr=r0+(60+R2[i]*Math.min(W,H)*.3-r0)*k;
+   const ox=Cx+Math.cos(ang)*rr,oy=Cy+Math.sin(ang)*rr*.6,b=u<.6?0:back((u-.6)/.4);
+   X[i]=ox+(TX[i]-ox)*b;Y[i]=oy+(TY[i]-oy)*b;CS[i]=.6+b*1.3},
+  function spiral(i,u){const a=ss(0,.3,u),v=eio(cl((u-.15)/.85)),p=.04+.96*v,ang=R1[i]*6.283+(1-v)*(10+R2[i]*5),R=(1-v)*Math.min(W,H)*(.3+R3[i]*.4);
+   const bx=Cx+(TX[i]-Cx)*v+Math.cos(ang)*R,by=Cy+(TY[i]-Cy)*v+Math.sin(ang)*R;
+   X[i]=SX[i]+(Cx+(bx-Cx)*p-SX[i])*a;Y[i]=SY[i]+(Cy+(by-Cy)*p-SY[i])*a;if(a>=1){X[i]=Cx+(bx-Cx)*p;Y[i]=Cy+(by-Cy)*p}CS[i]=.4+p*1.5},
+  function whirlwind(i,u){const yf=H*(.96-R1[i]*.9),h=1-yf/H,ang=R2[i]*6.283+u*(18+R3[i]*8),rad=10+h*h*W*.34;
+   mix(i,W/2+Math.cos(ang)*rad,yf+Math.sin(ang)*rad*.14-u*40,ss(0,.25,u),eo3(ss(.52,1,u)));CS[i]=.6+ss(.6,1,u)*1.2},
+  function galaxy(i,u){const R=Math.pow(R1[i],.7)*Math.min(W,H)*.55,th=(i%3)*2.094+R1[i]*3.4+u*(4.5/(.25+R1[i]))+R2[i]*.45;
+   mix(i,Cx+Math.cos(th)*R,Cy+Math.sin(th)*R*.4,ss(0,.3,u),eio(ss(.5,1,u)));CS[i]=.6+ss(.55,1,u)*1.2},
+  function singularity(i,u){const a=eio(ss(0,.42,u)),px=Cx+(R2[i]-.5)*8,py=Cy+(R3[i]-.5)*8,b=u<.5?0:back((u-.5)/.5);
+   const mx=SX[i]+(px-SX[i])*a,my=SY[i]+(py-SY[i])*a;X[i]=mx+(TX[i]-mx)*b;Y[i]=my+(TY[i]-my)*b;CS[i]=.5+b*1.3+(a>.9&&b<.1?1:0)},
+  function silk(i,u){const s=R1[i];mix(i,W*(-.05+s*1.1),Cy+Math.sin(s*10+u*8)*H*.17*(.6+R2[i]*.6)+(R3[i]-.5)*16,ss(0,.3,u),eio(ss(.5,1,u)));CS[i]=.6+ss(.55,1,u)*1.2},
+  function meteor(i,u){const ux=TX[i]-H*.55,uy=TY[i]-H*1.1;mix(i,ux,uy,eio(ss(0,.28,u)),eo3(ss(.3+R1[i]*.25,.78+R1[i]*.22,u)));CS[i]=.6+ss(.7,1,u)*1.2}
+ ];
+ function form(mode,ms){snap();return tween(ms,g=>{for(let i=0;i<NP;i++){const u=cl((g-R1[i]*.2)/.8);mode(i,u)}draw(1,.3)})}
+ function settle(){for(let i=0;i<NP;i++){X[i]=TX[i];Y[i]=TY[i];CS[i]=1.9}}
+ function disperse(ms){snap();return tween(ms,g=>{const e=eo3(g);for(let i=0;i<NP;i++){const dx=SX[i]-Cx,dy=SY[i]-Cy,n=Math.hypot(dx,dy)||1,an=R2[i]*6.283,dist=(25+R1[i]*180)*e;
+   X[i]=SX[i]+(dx/n*.55+Math.cos(an)*.8)*dist;Y[i]=SY[i]+(dy/n*.55+Math.sin(an)*.8)*dist-g*g*30;CS[i]=1.9-.9*e}draw(1,.32)})}
+ const fontReady=(document.fonts&&document.fonts.load?document.fonts.load('700 40px "Cormorant Garamond"').catch(()=>{}):Promise.resolve());
+ const end=document.getElementById('endcard');
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
- async function play(){while(true){for(i=0;i<Q.length;i++){const [q,n,o]=Q[i];
+ tx.classList.add('pz');
+ async function play(){await fontReady;let m=0;
+  while(true){for(let i=0;i<Q.length;i++){const [q,n,o]=Q[i];setQuote(q,n,o);targets();
+    await form(MODES[m%MODES.length],m===0?2700:2400);m++;settle();
+    tx.classList.add('tx');await tween(650,u=>draw(1-u,1));draw(0,1);setTimeout(()=>tx.classList.add('mt'),200);
+    await wait(Math.min(7500,2400+q.length*28));
+    tx.classList.add('fast');tx.classList.remove('tx','mt');await tween(260,u=>draw(u,1));tx.classList.remove('fast');
+    await disperse(1000)}
+   await tween(700,u=>{for(let i=0;i<NP;i++)Y[i]-=.3;draw(1-u,.3)});draw(0,1);
+   end.classList.add('on');await wait(4200);end.classList.remove('on');await wait(600)}}
+ // fallback when motion is reduced
+ async function playSimple(){tx.classList.remove('pz');while(true){for(let i=0;i<Q.length;i++){const [q,n,o]=Q[i];
     tq.textContent='“'+q+'”';tn.textContent=n;to.textContent=o;
     tx.className='qp';void tx.offsetWidth;tx.classList.add('in');await wait(Math.min(7500,2400+q.length*28));
     tx.classList.add('out');await wait(700)}
    tx.className='qp';end.classList.add('on');await wait(4200);end.classList.remove('on');await wait(600)}}
  window.__startQuotes=play;
- const qs=[];function step(){play()}
 
  const av=document.getElementById('avvid'),avs=document.getElementById('avstage'),snd=document.getElementById('avsound'),pr=document.getElementById('avprog');let started=false;
  function go(){if(started)return;started=true;try{av.pause()}catch(e){}
-  if(window.__startMusic)window.__startMusic();
-  const cv=document.getElementById('dissolve'),cx=cv.getContext('2d'),tr=document.getElementById('trailer').getBoundingClientRect(),vr=av.getBoundingClientRect();
-  cv.width=tr.width;cv.height=tr.height;let P=[];
-  try{const o=document.createElement('canvas'),gw=Math.max(40,Math.round(vr.width/5)),gh=Math.round(gw*vr.height/vr.width);o.width=gw;o.height=gh;const ox=o.getContext('2d');ox.drawImage(av,0,0,gw,gh);const d=ox.getImageData(0,0,gw,gh).data;
-   for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const k=(y*gw+x)*4;P.push({x:vr.left-tr.left+x*vr.width/gw,y:vr.top-tr.top+y*vr.height/gh,c:`rgb(${d[k]},${d[k+1]},${d[k+2]})`,vx:(Math.random()-.5)*2.4,vy:-Math.random()*2.6-.4,dl:(1-y/gh)*.5+Math.random()*.35,s:vr.width/gw})}}catch(e){P=[];const gw=60,gh=Math.round(60*vr.height/vr.width),C=['#f4efe6','#ffffff','#d9b36a','#8a3a2a','#c9b9a3'];for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)P.push({x:vr.left-tr.left+x*vr.width/gw,y:vr.top-tr.top+y*vr.height/gh,c:C[Math.random()*C.length|0],vx:(Math.random()-.5)*2.4,vy:-Math.random()*2.6-.4,dl:(1-y/gh)*.5+Math.random()*.35,s:vr.width/gw})}
+  if(RM){avs.classList.add('gone');setTimeout(playSimple,800);return}
+  fit();const tr=trEl.getBoundingClientRect(),vr=av.getBoundingClientRect();
+  // Kayla breaks into pixels of her own video frame
+  const gw=Math.max(20,Math.round(Math.sqrt(NP*vr.width/vr.height))),gh=Math.ceil(NP/gw),cw=vr.width/gw,ch=vr.height/gh;
+  const VX=F(),VY=F(),DL=F(),X0=F(),Y0=F(),col=new Array(NP);let data=null;
+  try{const o=document.createElement('canvas');o.width=gw;o.height=gh;const ox=o.getContext('2d');ox.drawImage(av,0,0,gw,gh);data=ox.getImageData(0,0,gw,gh).data}catch(e){}
+  const FB=['#f4efe6','#ffffff','#d9b36a','#8a3a2a','#c9b9a3'];
+  for(let i=0;i<NP;i++){const gx=i%gw,gy=(i/gw)|0;X0[i]=vr.left-tr.left+gx*cw;Y0[i]=vr.top-tr.top+gy*ch;
+   if(data){const k=(Math.min(gy,gh-1)*gw+gx)*4;col[i]='rgb('+data[k]+','+data[k+1]+','+data[k+2]+')'}else col[i]=FB[i%5];
+   VX[i]=(Math.random()-.5)*2.4;VY[i]=-Math.random()*2.6-.4;DL[i]=(1-gy/gh)*.5+Math.random()*.35}
   avs.classList.add('gone');avs.style.transition='opacity .15s';
-  const t0=performance.now();(function fr(now){const t=(now-t0)/1000;cx.clearRect(0,0,cv.width,cv.height);let alive=0;
-   for(const p of P){const k=Math.max(0,t-p.dl);if(k<=0){cx.globalAlpha=1;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s);alive++;continue}const a=1-k/1.3;if(a<=0)continue;alive++;
-    cx.globalAlpha=a;cx.fillStyle=k>.25?'#d9b36a':p.c;const sz=p.s*(1-k*.6);cx.fillRect(p.x+p.vx*k*60,p.y+p.vy*k*60-k*k*40,Math.max(1,sz),Math.max(1,sz))}
-   cx.globalAlpha=1;if(alive&&t<3)requestAnimationFrame(fr);else cx.clearRect(0,0,cv.width,cv.height)})(t0);
-  setTimeout(step,1500)}
+  const cell=Math.max(cw,ch)+.6;
+  tween(1600,g=>{const t=g*1.6,shrink=1-ss(.7,1.5,t);cx.clearRect(0,0,W,H);
+   for(let i=0;i<NP;i++){const k=Math.max(0,t-DL[i]);X[i]=X0[i]+cw/2+VX[i]*k*60;Y[i]=Y0[i]+ch/2+VY[i]*k*60-k*k*40;
+    const s=Math.max(1.05,cell*Math.max(0,1-k*1.6)*shrink+1.05*(1-shrink));CS[i]=s/BS[i];
+    cx.fillStyle=k>.25?PAL[i&3]:col[i];cx.fillRect(X[i]-s/2,Y[i]-s/2,s,s)}}).then(play)}
+
  av.addEventListener('ended',go);av.addEventListener('timeupdate',()=>{pr.style.width=(av.currentTime/av.duration*100)+'%'});
  snd.onclick=()=>{av.muted=!av.muted;snd.textContent=av.muted?'🔊 Tap For Sound':'🔇 Mute';if(av.paused)av.play()};
  document.addEventListener('booted',()=>{av.muted=true;const pp=av.play();if(pp&&pp.catch)pp.catch(()=>{})});
@@ -615,23 +832,64 @@ const ck=()=>clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'2-di
  btn.addEventListener('click',talk);
  const arts=brain.querySelectorAll('svg');if(arts[1])arts[1].addEventListener('click',talk);
 })();
-/* ===== See The Work demos ===== */
-(()=>{const demos=[...document.querySelectorAll('.demo')];
- const towns=[['Concord',489],['Midland',462],['Harrisburg',515],['Huntersville',598],['Monroe',412],['Gastonia',368]];
- const NS='http://www.w3.org/2000/svg';const msvg=document.getElementById('mapsvg');
- function map(){msvg.querySelectorAll('.t').forEach(n=>n.remove());const pick=towns.slice().sort(()=>Math.random()-.5).slice(0,5);
-  pick.forEach((t,i)=>{const x=55+i*72,base=255,h=(t[1]-300)*0.55;const g=document.createElementNS(NS,'g');g.setAttribute('class','t');
-   g.innerHTML=`<ellipse cx="${x+14}" cy="${base}" rx="20" ry="6" fill="#d9b36a" opacity=".25"/><rect class="tw" x="${x}" y="${base}" width="28" height="0" fill="url(#tg)"/><text class="twl" x="${x+14}" y="${base-h-8}" text-anchor="middle">$${t[1]}K</text><text class="twl" x="${x+14}" y="${base+16}" text-anchor="middle" fill="#9fb6dc" style="fill:#9fb6dc">${t[0].toUpperCase()}</text>`;
-   msvg.appendChild(g);setTimeout(()=>{const r=g.querySelector('rect');r.setAttribute('y',base-h);r.setAttribute('height',h)},60+i*120)})}
- msvg.insertAdjacentHTML('afterbegin','<defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1d08a"/><stop offset="1" stop-color="#b8893b" stop-opacity=".5"/></linearGradient></defs>');
- const lines=[['c','Hi, I saw the new homes in Concord. Is anyone available?'],['a','Yes! I can help. Are you looking to move in the next 3 months?'],['c','Probably spring. Around $450K.'],['a','Perfect. I have a showing open Saturday at 11. Want it?'],['c','Yes please.'],['a','Booked. Shawn will text you the details. 🏡']];
- const vc=document.getElementById('vcscene');let vt=[];
- function voice(){vt.forEach(clearTimeout);vt=[];vc.querySelectorAll('.bub').forEach(b=>b.remove());
-  lines.forEach((l,i)=>vt.push(setTimeout(()=>{const d=document.createElement('div');d.className='bub '+l[0];d.textContent=l[1];vc.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));
-   const all=vc.querySelectorAll('.bub');if(all.length>3)all[0].remove()},400+i*1500)))}
- function run(d){d.classList.remove('run');void d.offsetWidth;d.classList.add('run');const k=d.dataset.demo;if(k==='map')map();if(k==='voice')voice()}
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.seen){e.target.dataset.seen=1;run(e.target)}}),{threshold:.35});
- demos.forEach(d=>{io.observe(d);const r=d.querySelector('[data-replay]');if(r)r.addEventListener('click',()=>run(d));const t=d.querySelector('[data-talk]');if(t)t.addEventListener('click',e=>{document.getElementById('brain').scrollIntoView({behavior:'smooth',block:'center'});window.__talk&&window.__talk(e)})});
+/* ===== See The Work: real clips + receptionist demo ===== */
+(()=>{const vids=[...document.querySelectorAll('.demo.vid video')];
+ const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+ vids.forEach(v=>vio.observe(v));
+ const lines=[['c','Hi, I saw the new homes in Concord. Is anyone available?'],['a','Yes! I can help. Are you looking to move in the next 3 months?'],['c','Probably spring. Around $450K.'],['a','Perfect. I have a showing open Saturday at 11. Want it?'],['c','Yes please.'],['a','Booked. Shawn will text you the details.']];
+ const cv=document.getElementById('orb'),cap=document.getElementById('ocap'),st=document.getElementById('ostate');
+ let amp=0,tgt=.08,who='c',vt=[],run=false;
+ if(cv){const g=cv.getContext('2d');const R=cv.width/2;
+  function draw(now){const t=now/1000;amp+=(tgt-amp)*.08;g.clearRect(0,0,cv.width,cv.height);
+   const base=R*.52*(1+amp*.18+Math.sin(t*1.6)*.02);
+   // glow
+   const gl=g.createRadialGradient(R,R,base*.2,R,R,R);gl.addColorStop(0,who==='a'?'rgba(217,179,106,.55)':'rgba(90,168,255,.45)');gl.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gl;g.fillRect(0,0,cv.width,cv.height);
+   // blob layers
+   for(let L=0;L<3;L++){g.beginPath();const n=90;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;
+     const w=Math.sin(a*3+t*(1.3+L*.4))*.5+Math.sin(a*5-t*(1.9+L*.3))*.35+Math.sin(a*2+t*.7+L)*.4;
+     const r=base*(1-L*.12)+w*(6+amp*30)*(1-L*.2);const x=R+Math.cos(a)*r,y=R+Math.sin(a)*r;i?g.lineTo(x,y):g.moveTo(x,y)}
+    const fg=g.createRadialGradient(R-base*.3,R-base*.35,base*.1,R,R,base*1.1);
+    if(who==='a'){fg.addColorStop(0,['#fff6dd','#f3d38f','#d9b36a'][L]);fg.addColorStop(1,['#b8893b','#7a5214','#3b2a10'][L])}
+    else{fg.addColorStop(0,['#e6f4ff','#8fd0ff','#5aa8ff'][L]);fg.addColorStop(1,['#2b6cc4','#173a75','#0b1f3f'][L])}
+    g.globalAlpha=[.35,.55,.95][L];g.fillStyle=fg;g.fill()}
+   g.globalAlpha=1;
+   // ring
+   g.strokeStyle=who==='a'?'rgba(217,179,106,.5)':'rgba(127,216,255,.45)';g.lineWidth=2;g.beginPath();g.arc(R,R,base*1.32+amp*8,0,Math.PI*2);g.stroke();
+   requestAnimationFrame(draw)}
+  requestAnimationFrame(draw)}
+ function say(i){if(i>=lines.length){st.textContent='Call Complete · Tap The Orb To Try It';tgt=.08;who='c';run=false;return}
+  const [w,text]=lines[i];who=w;st.textContent=w==='a'?'AI Receptionist Speaking':'Caller Speaking';cap.className='ocap '+w;cap.textContent='';
+  let k=0;const words=text.split(' ');
+  const iv=setInterval(()=>{if(k>=words.length){clearInterval(iv);tgt=.08;st.textContent='Listening…';vt.push(setTimeout(()=>say(i+1),700));return}
+   cap.textContent+=(k?' ':'')+words[k++];tgt=.5+Math.random()*.6},170);vt.push(iv)}
+ function voice(){if(!cv||run)return;run=true;vt.forEach(x=>{clearTimeout(x);clearInterval(x)});vt=[];say(0)}
+ const ob=document.getElementById('orbBtn');if(ob)ob.addEventListener('click',e=>{window.__talk&&window.__talk(e)});
+ const vd=document.querySelector('[data-demo="voice"]');
+ if(vd){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vd.dataset.seen){vd.dataset.seen=1;voice()}}),{threshold:.35}).observe(vd);
+  const t=vd.querySelector('[data-talk]');if(t)t.addEventListener('click',e=>{window.__talk&&window.__talk(e)})}
+})();
+</script>
+<script>
+/* ===== paths: one page per business ===== */
+(()=>{const V=['home','real-estate','ai','security','coaching'],tr=document.getElementById('trailer');
+ function route(first){let v=location.hash.slice(1);if(!V.includes(v))v='home';
+  document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('vh',e.dataset.view!==v));
+  tr.classList.toggle('vh',v!=='home');document.body.dataset.view=v;
+  document.querySelectorAll('.jnav .jl a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(!first)window.scrollTo(0,v==='home'?0:0);
+  requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));if(window.layout)layout()})}
+ addEventListener('hashchange',()=>route(false));route(true);
+ document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+ /* socials: add a link here and its button appears */
+ const ICON={youtube:'<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.4.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.4.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.4-.1-4s0-3 .1-4C3.9 3.7 5.2 2.4 8 2.3c1-.1 1.3-.1 4-.1z"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1.1 1-1.1h2.6V1H14C10.4 1 9.6 3.7 9.6 5.4V8H7v4h2.6v11H14V12h3.3l.4-4z"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.5v13.6a2.9 2.9 0 1 1-2-2.8V9.3a6.4 6.4 0 1 0 5.5 6.3V8.7a8.2 8.2 0 0 0 3.8 1.2z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>'};
+ const SOC={shawn:[['youtube','YouTube','https://youtube.com/@livingincharlotteshawngerald'],['instagram','Instagram',''],['facebook','Facebook',''],['tiktok','TikTok',''],['linkedin','LinkedIn','']],
+  sws:[['instagram','Sovereign Work Studio','']]};
+ const html=set=>SOC[set].filter(x=>x[2]).map(([k,l,u])=>`<a href="${u}" target="_blank" rel="noopener">${ICON[k]}${l}</a>`).join('');
+ document.querySelectorAll('.socials').forEach(el=>{el.innerHTML=html(el.dataset.set||'shawn')});
 })();
 </script>
 </body>
