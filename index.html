@@ -883,7 +883,7 @@ trailer('2',[["Since then I've been saving 10 to 12 hours every week.", "Ronald 
 /* ===== paths: one page per business ===== */
 (()=>{const V=['home','real-estate','ai','security','coaching'],tr=document.getElementById('trailer');
  function route(first){let v=location.hash.slice(1);if(!V.includes(v))v='home';
-  document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('vh',e.dataset.view!==v));
+  document.querySelectorAll('.view[data-view]').forEach(e=>e.classList.toggle('vh',e.dataset.view!==v));
   tr.classList.toggle('vh',v!=='home');document.body.dataset.view=v;
   document.querySelectorAll('.jnav .jl a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
   if(!first)window.scrollTo(0,v==='home'?0:0);
